@@ -3,33 +3,32 @@
 #pragma once
 
 class Matrix{
-    private:
-    int* arr;
-    int m;
-    int n;
     public:
-    Matrix();
-    Matrix(int n, int m, int initialValue);
-    ~Matrix();
-    Matrix operator=(const Matrix& matrix);
-    Matrix operator+(const Matrix& matrix1) const;
-    bool operator==(const Matrix& matrix) const;
-    bool operator!=(const Matrix& matrix) const;
-    Matrix operator-(const Matrix& matrix) const;
-    Matrix operator*(int num) const;
-    Matrix operator+=(const Matrix& matrix);
-    Matrix operator-=(const Matrix& matrix);
-    Matrix operator*(const Matrix& matrix) const;
-    Matrix operator*=(int j);
-    Matrix operator*=(const Matrix& matrix);
-    Matrix rotateClockwise() const;
-    Matrix rotateCounterClockwise() const;
-    Matrix transpose() const;
-    int& operator()(int i, int j);
-    int operator()(int i, int j) const;
-    //const void operator<<() const;
-    int CalcFrobeniusNorm() const;
-    int CalcDet() const;
+        int* arr;
+        int m;
+        int n;
+        Matrix();
+        Matrix(int n, int m, int initialValue);
+        ~Matrix();
+        Matrix* operator=(const Matrix& matrix);
+        Matrix* operator+(const Matrix& matrix1) const;
+        bool operator==(const Matrix& matrix) const;
+        bool operator!=(const Matrix& matrix) const;
+        Matrix* operator-(const Matrix& matrix) const;
+        Matrix* operator*(int num) const;
+        Matrix* operator+=(const Matrix& matrix);
+        Matrix* operator-=(const Matrix& matrix);
+        Matrix* operator*(const Matrix& matrix) const;
+        Matrix* operator*=(int j);
+        Matrix* operator*=(const Matrix& matrix);
+        Matrix* rotateClockwise() const;
+        Matrix* rotateCounterClockwise() const;
+        Matrix* transpose() const;
+        int& operator()(int i, int j);
+        int operator()(int i, int j) const;
+        //const void operator<<() const;
+        int CalcFrobeniusNorm() const;
+        int CalcDet() const;
 
 };
 std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
