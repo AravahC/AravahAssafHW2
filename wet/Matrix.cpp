@@ -178,14 +178,21 @@ Matrix Matrix::rotateCounterClockwise() const{
 }
 
 int& Matrix::operator()(int i, int j){
-    return arr[i*this->m + j];
+    return arr[i*this->n + j];
 }
 int Matrix::operator()(int i, int j) const{
-    return arr[i*this->m + j];
+    return arr[i*this->n + j];
 }
 
 int Matrix::CalcFrobeniusNorm() const{
-    return 0;
+    int sum = 0;
+    for(int i = 0; i < this->m; i++){
+        for(int j = 0; j < this->n; j++){
+            int w = (*this)(i,j);
+            sum+= abs(w)*abs(w);
+        }
+    }
+    return sqrt(sum);
 }
 int Matrix::CalcDet() const{
     //DO NOT HAVE TO WRITE BUT WOULD BE REALLY FUN TO
